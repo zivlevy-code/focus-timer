@@ -7,7 +7,7 @@ A personal Pomodoro timer with a task list. Hebrew, right-to-left. One page that
 
 ## How to work with me (the owner)
 
-- I am not a programmer. **Reply in Hebrew**, in plain language. Say what changed and what I should look at, not how the code works. Code, commit messages and code comments stay in English.
+- I am not a programmer. **Reply in English** (I am practicing it), in simple, plain language. After a less common word, add the Hebrew in brackets, for example "rarely (לעיתים רחוקות)". Say what changed and what I should look at, not how the code works. Code, commit messages and code comments stay in English.
 - Work in small steps. Before anything hard to undo (pushing, deleting files, changing `package.json` versions), tell me and wait.
 - After a change, **run the app** (`npm start`) and tell me exactly what to try, for example "press Ctrl+Alt+T and expect a tomato to splat in the middle of the screen".
 - Say plainly what you could not test. Do not claim something works on Windows if you only ran it elsewhere.
