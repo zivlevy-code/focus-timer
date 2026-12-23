@@ -37,15 +37,22 @@
   var confetti = [], tomatoes = [], flights = [], splats = [];
   var raining = false, spawnTimer = 0, ac = null;
   var COLORS = ['#F2B134', '#E4572E', '#3C7DD9', '#2FA97C', '#E36AA6', '#8E6CEF'];
-  var Kc = 1, Kt = 1;
+  var Kc = 1, Kt = 1, fitted = '';
+  function sizeKey() { return innerWidth + 'x' + innerHeight + '@' + (window.devicePixelRatio || 1); }
   function size() {
     var d = window.devicePixelRatio || 1;
+    fitted = sizeKey();
     cv.width = innerWidth * d; cv.height = innerHeight * d;
     cx.setTransform(d, 0, 0, d, 0, 0);
     Kc = Math.min(2.2, Math.max(1, innerHeight / 800));
     Kt = Math.min(1.8, Math.max(1, innerHeight / 900));
   }
   addEventListener('resize', size); size();
+  // Erase the whole canvas, whatever size it was given. Erasing only the current window size
+  // left smeared tomatoes at the edges when the screen's scale changed without a resize event.
+  function wipe() {
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.restore();
+  }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
   /* ---------- confetti: from the bottom corners, and the middle for the big one ---------- */
@@ -319,11 +326,12 @@
 
   function frame() {
     var now = performance.now();
-    cx.clearRect(0, 0, innerWidth, innerHeight);
+    if (fitted !== sizeKey()) size();
+    wipe();
     drawTomatoes(); drawConfetti(); drawSplats(now); drawFlights(now);
     var live = raining || tomatoes.length || confetti.length || flights.length || splats.length;
     raf = live ? requestAnimationFrame(frame) : 0;
-    if (!raf) cx.clearRect(0, 0, innerWidth, innerHeight);
+    if (!raf) wipe();
   }
 
   var msgTimer = 0, ICONS = { wilt: '🍅', splat: '💥', brk: '☕' };
